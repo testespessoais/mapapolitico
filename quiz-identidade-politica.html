@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa de Identidade Política — Quiz Gratuito</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --azul:    #0A1628;
+    --azul2:   #0D2150;
+    --azul3:   #1B3A7A;
+    --amarelo: #F5C518;
+    --verm:    #C0392B;
+    --branco:  #FFFFFF;
+    --cinza:   #B0BDD6;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--azul);
+    color: var(--branco);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 60px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    width: 100%;
+    background: var(--azul2);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: 16px 24px;
+    text-align: center;
+  }
+
+  .header-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--amarelo);
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    width: 100%;
+    max-width: 640px;
+    padding: 24px 24px 0;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cinza);
+    margin-bottom: 8px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: rgba(255,255,255,.1);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul3), var(--amarelo));
+    border-radius: 100px;
+    transition: width .4s ease;
+  }
+
+  /* ── CARD ── */
+  .card {
+    width: 100%;
+    max-width: 640px;
+    margin: 24px 24px 0;
+    background: var(--azul2);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    padding: 32px 28px;
+    animation: fadeIn .3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    margin-bottom: 10px;
+  }
+
+  .q-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--branco);
+    margin-bottom: 24px;
+  }
+
+  /* opções */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+
+  .opt {
+    background: rgba(255,255,255,.04);
+    border: 1.5px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color .15s, background .15s, transform .1s;
+    font-size: 15px;
+    color: var(--cinza);
+    line-height: 1.4;
+  }
+
+  .opt:hover {
+    border-color: rgba(245,197,24,.4);
+    background: rgba(245,197,24,.06);
+    color: var(--branco);
+    transform: translateX(3px);
+  }
+
+  .opt.selected {
+    border-color: var(--amarelo);
+    background: rgba(245,197,24,.1);
+    color: var(--branco);
+  }
+
+  .opt-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: var(--cinza);
+    transition: background .15s, border-color .15s, color .15s;
+  }
+
+  .opt.selected .opt-letter {
+    background: var(--amarelo);
+    border-color: var(--amarelo);
+    color: var(--azul);
+  }
+
+  /* botão avançar */
+  .btn-next {
+    margin-top: 24px;
+    width: 100%;
+    background: var(--amarelo);
+    color: var(--azul);
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 15px 20px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 20px rgba(245,197,24,.3);
+    display: none;
+  }
+
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,197,24,.4); }
+  .btn-next.visible { display: block; }
+
+  /* ── TELA INTRO ── */
+  .intro {
+    width: 100%;
+    max-width: 640px;
+    margin: 40px 24px 0;
+    text-align: center;
+    padding: 0 8px;
+  }
+
+  .intro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid rgba(245,197,24,.35);
+    color: var(--amarelo);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .intro h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 14px;
+  }
+
+  .intro h1 .am { color: var(--amarelo); }
+
+  .intro p {
+    font-size: 16px;
+    color: var(--cinza);
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 0 auto 28px;
+  }
+
+  .intro-info {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cinza);
+  }
+
+  .info-item span:first-child { font-size: 18px; }
+
+  .btn-start {
+    background: var(--amarelo);
+    color: var(--azul);
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 18px 48px 15px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(245,197,24,.35);
+    transition: transform .15s, box-shadow .15s;
+  }
+
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(245,197,24,.45); }
+
+  .intro-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,.35);
+  }
+
+  /* ── TELA RESULTADO BLOQUEADO ── */
+  .resultado {
+    width: 100%;
+    max-width: 640px;
+    margin: 32px 24px 0;
+    text-align: center;
+    animation: fadeIn .4s ease;
+  }
+
+  .resultado-header {
+    background: var(--azul2);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px 10px 0 0;
+    padding: 28px 28px 24px;
+  }
+
+  .resultado-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    margin-bottom: 8px;
+  }
+
+  .resultado-perfil {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--branco);
+    margin-bottom: 6px;
+  }
+
+  .resultado-desc-short {
+    font-size: 14px;
+    color: var(--cinza);
+    line-height: 1.55;
+  }
+
+  /* bloqueio */
+  .resultado-lock {
+    background: linear-gradient(180deg, var(--azul2) 0%, rgba(10,22,40,.95) 100%);
+    border: 1px solid rgba(255,255,255,.08);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 0 28px 28px;
+    position: relative;
+  }
+
+  .lock-blur {
+    filter: blur(6px);
+    opacity: .4;
+    pointer-events: none;
+    user-select: none;
+    padding: 20px 0 10px;
+  }
+
+  .lock-blur p {
+    font-size: 14px;
+    color: var(--cinza);
+    line-height: 1.7;
+    margin-bottom: 10px;
+  }
+
+  .lock-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(180deg, transparent 0%, rgba(10,22,40,.98) 30%);
+    border-radius: 0 0 10px 10px;
+  }
+
+  .lock-icon { font-size: 36px; margin-bottom: 10px; }
+
+  .lock-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--branco);
+    margin-bottom: 6px;
+  }
+
+  .lock-sub {
+    font-size: 13px;
+    color: var(--cinza);
+    line-height: 1.55;
+    max-width: 360px;
+    margin-bottom: 20px;
+  }
+
+  .btn-unlock {
+    background: var(--amarelo);
+    color: var(--azul);
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 16px 36px 13px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 28px rgba(245,197,24,.4);
+    text-decoration: none;
+    display: inline-block;
+    transition: transform .15s;
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn-unlock:hover { transform: translateY(-2px); }
+  .btn-unlock .sub { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; color: rgba(10,22,40,.6); text-transform: none; letter-spacing: 0; display: block; margin-top: 2px; }
+
+  .lock-garantia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,.4);
+  }
+
+  /* o que você recebe */
+  .unlock-features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0 20px;
+    text-align: left;
+  }
+
+  .uf-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--cinza);
+  }
+
+  .uf-item .check { color: var(--amarelo); font-size: 14px; flex-shrink: 0; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 480px) {
+    .card { padding: 24px 18px; margin: 16px 16px 0; }
+    .q-text { font-size: 18px; }
+    .opt { font-size: 14px; padding: 12px 14px; }
+    .intro { margin: 28px 16px 0; }
+    .resultado { margin: 24px 16px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-title">🗳️ Mapa de Identidade Política</div>
+</div>
+
+<!-- ── INTRO ── -->
+<div class="intro" id="tela-intro">
+  <div class="intro-badge">✅ 100% Gratuito</div>
+  <h1>Descubra sua<br><span class="am">Identidade Política</span><br>Real</h1>
+  <p>Responda 25 perguntas rápidas e descubra qual perfil político mais combina com o que você realmente pensa — sem rótulos, sem julgamentos.</p>
+
+  <div class="intro-info">
+    <div class="info-item"><span>⚡</span><span>8 minutos</span></div>
+    <div class="info-item"><span>❓</span><span>25 perguntas</span></div>
+    <div class="info-item"><span>🔒</span><span>100% anônimo</span></div>
+    <div class="info-item"><span>📊</span><span>Resultado personalizado</span></div>
+  </div>
+
+  <button class="btn-start" onclick="iniciarQuiz()">🎯 Começar o Quiz Grátis</button>
+  <p class="intro-note">Sem cadastro. Sem cartão. Grátis.</p>
+</div>
+
+<!-- ── QUIZ ── -->
+<div class="progress-wrap" id="progress-wrap" style="display:none;">
+  <div class="progress-info">
+    <span id="prog-txt">Pergunta 1 de 25</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+</div>
+
+<div class="card" id="quiz-card" style="display:none;">
+  <div class="q-num" id="q-num">Pergunta 1 de 25</div>
+  <div class="q-text" id="q-text"></div>
+  <div class="options" id="options"></div>
+  <button class="btn-next" id="btn-next" onclick="proximaPergunta()">Próxima →</button>
+</div>
+
+<!-- ── RESULTADO ── -->
+<div class="resultado" id="tela-resultado" style="display:none;">
+  <div class="resultado-header">
+    <div class="resultado-tag">✅ Quiz concluído! Seu perfil é:</div>
+    <div class="resultado-perfil" id="res-nome"></div>
+    <div class="resultado-desc-short" id="res-desc-short"></div>
+  </div>
+
+  <div class="resultado-lock">
+    <div class="lock-blur">
+      <p>Você se posiciona claramente em favor de [bloqueado]. Suas respostas indicam que valoriza [bloqueado] acima de outros princípios políticos. Em comparação com outros perfis, você tende a [bloqueado] e demonstra maior afinidade com [bloqueado]...</p>
+      <p>Nos eixos ideológicos, sua posição é [bloqueado] no espectro econômico e [bloqueado] no espectro social. Isso significa que [bloqueado]...</p>
+    </div>
+    <div class="lock-overlay">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">Análise completa bloqueada</div>
+      <div class="lock-sub">Desbloqueie sua análise detalhada: posicionamento nos eixos ideológicos, comparação com outros perfis e muito mais.</div>
+
+      <div class="unlock-features">
+        <div class="uf-item"><span class="check">✓</span><span>Análise completa do seu perfil</span></div>
+        <div class="uf-item"><span class="check">✓</span><span>Posicionamento nos eixos econômico e social</span></div>
+        <div class="uf-item"><span class="check">✓</span><span>Comparação com os outros 4 perfis</span></div>
+        <div class="uf-item"><span class="check">✓</span><span>Pontos de convergência e tensão</span></div>
+        <div class="uf-item"><span class="check">✓</span><span>Imagem do perfil para compartilhar</span></div>
+      </div>
+
+      <a href="https://pay.hotmart.com/E106435689D" class="btn-unlock">
+        🔓 Desbloquear Minha Análise Completa
+        <span class="sub">Acesso imediato por apenas R$ 27 · Pagamento único</span>
+      </a>
+      <div class="lock-garantia">🔒 Pagamento seguro via Hotmart &nbsp;·&nbsp; 7 dias de garantia</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const perguntas = [
+  {
+    texto: "Qual princípio é mais importante para uma sociedade saudável?",
+    opcoes: [
+      "Preservar valores e tradições.",
+      "Garantir liberdade econômica.",
+      "Garantir oportunidades justas para todos os cidadãos.",
+      "Promover igualdade e inclusão.",
+      "Buscar equilíbrio entre diferentes interesses."
+    ]
+  },
+  {
+    texto: "O que mais contribui para o sucesso de uma pessoa?",
+    opcoes: [
+      "Disciplina e responsabilidade.",
+      "Esforço individual e oportunidades de mercado.",
+      "Educação, oportunidades e proteção social.",
+      "Acesso igualitário a oportunidades.",
+      "Uma combinação de vários fatores."
+    ]
+  },
+  {
+    texto: "Qual deve ser o principal papel do governo?",
+    opcoes: [
+      "Manter ordem e estabilidade.",
+      "Criar ambiente favorável aos negócios.",
+      "Garantir serviços públicos de qualidade e igualdade de oportunidades.",
+      "Reduzir desigualdades sociais.",
+      "Equilibrar interesses da sociedade."
+    ]
+  },
+  {
+    texto: "Quando uma lei gera polêmica, o mais importante é:",
+    opcoes: [
+      "Proteger valores fundamentais.",
+      "Preservar a liberdade econômica.",
+      "Promover equilíbrio entre liberdade e justiça social.",
+      "Garantir justiça social.",
+      "Encontrar um meio-termo."
+    ]
+  },
+  {
+    texto: "O que fortalece mais um país?",
+    opcoes: [
+      "Tradições sólidas.",
+      "Economia forte.",
+      "Redução das desigualdades e fortalecimento da classe média.",
+      "Inclusão social.",
+      "Cooperação entre diferentes grupos."
+    ]
+  },
+  {
+    texto: "Como mudanças sociais devem acontecer?",
+    opcoes: [
+      "Gradualmente.",
+      "Sem prejudicar a economia.",
+      "Com responsabilidade social e proteção aos mais vulneráveis.",
+      "De forma ativa e constante.",
+      "Através de diálogo e consenso."
+    ]
+  },
+  {
+    texto: "Qual dessas características você mais admira?",
+    opcoes: [
+      "Lealdade.",
+      "Iniciativa.",
+      "Solidariedade.",
+      "Empatia.",
+      "Bom senso."
+    ]
+  },
+  {
+    texto: "Qual é o maior risco para uma sociedade?",
+    opcoes: [
+      "Perda de valores.",
+      "Excesso de intervenção econômica.",
+      "Aumento das desigualdades sociais.",
+      "Exclusão social.",
+      "Polarização excessiva."
+    ]
+  },
+  {
+    texto: "O que deveria ser prioridade nacional?",
+    opcoes: [
+      "Segurança pública.",
+      "Crescimento econômico.",
+      "Educação e oportunidades para todos.",
+      "Justiça social.",
+      "Estabilidade institucional."
+    ]
+  },
+  {
+    texto: "Qual frase faz mais sentido para você?",
+    opcoes: [
+      "A tradição existe por um motivo.",
+      "A concorrência gera progresso.",
+      "O crescimento deve beneficiar toda a sociedade.",
+      "Todos merecem as mesmas oportunidades.",
+      "Nenhum lado possui todas as respostas."
+    ]
+  },
+  {
+    texto: "O que mais gera prosperidade?",
+    opcoes: [
+      "Responsabilidade individual.",
+      "Livre mercado.",
+      "Economia forte combinada com proteção social.",
+      "Investimento social.",
+      "Cooperação equilibrada."
+    ]
+  },
+  {
+    texto: "Em um conflito político você tende a:",
+    opcoes: [
+      "Defender princípios tradicionais.",
+      "Defender a liberdade econômica.",
+      "Defender políticas que reduzam desigualdades.",
+      "Defender grupos vulneráveis.",
+      "Buscar mediação."
+    ]
+  },
+  {
+    texto: "Qual valor é indispensável?",
+    opcoes: [
+      "Ordem.",
+      "Mérito.",
+      "Justiça social.",
+      "Igualdade.",
+      "Equilíbrio."
+    ]
+  },
+  {
+    texto: "O que mais ameaça a democracia?",
+    opcoes: [
+      "A perda de valores morais.",
+      "O excesso de controle estatal.",
+      "A exclusão econômica e social.",
+      "A desigualdade extrema.",
+      "A incapacidade de diálogo."
+    ]
+  },
+  {
+    texto: "Como resolver grandes problemas sociais?",
+    opcoes: [
+      "Fortalecendo instituições.",
+      "Estimulando empreendedorismo.",
+      "Com políticas públicas eficientes e oportunidades amplas.",
+      "Criando políticas inclusivas.",
+      "Combinando várias abordagens."
+    ]
+  },
+  {
+    texto: "Qual é a base de uma sociedade estável?",
+    opcoes: [
+      "Família e tradição.",
+      "Economia forte.",
+      "Igualdade de oportunidades.",
+      "Inclusão social.",
+      "Cooperação."
+    ]
+  },
+  {
+    texto: "O que mais inspira você?",
+    opcoes: [
+      "Honra.",
+      "Sucesso.",
+      "Cooperação.",
+      "Transformação.",
+      "Harmonia."
+    ]
+  },
+  {
+    texto: "O que o Estado deveria evitar?",
+    opcoes: [
+      "Enfraquecer instituições.",
+      "Atrapalhar negócios.",
+      "Abandonar quem mais precisa de apoio.",
+      "Ignorar desigualdades.",
+      "Criar divisões desnecessárias."
+    ]
+  },
+  {
+    texto: "Qual é a principal virtude de um líder?",
+    opcoes: [
+      "Firmeza.",
+      "Competência.",
+      "Compromisso com o bem-estar coletivo.",
+      "Sensibilidade social.",
+      "Capacidade de unir pessoas."
+    ]
+  },
+  {
+    texto: "Qual dessas palavras mais combina com você?",
+    opcoes: [
+      "Tradição.",
+      "Prosperidade.",
+      "Justiça.",
+      "Inclusão.",
+      "Moderação."
+    ]
+  },
+  {
+    texto: "O que você mais valoriza em uma sociedade?",
+    opcoes: [
+      "Estabilidade.",
+      "Oportunidades individuais.",
+      "Oportunidades para todos.",
+      "Justiça.",
+      "Equilíbrio."
+    ]
+  },
+  {
+    texto: "Qual caminho gera melhores resultados?",
+    opcoes: [
+      "Preservar o que funciona.",
+      "Incentivar a iniciativa privada.",
+      "Crescimento econômico com responsabilidade social.",
+      "Promover mudanças necessárias.",
+      "Avaliar caso a caso."
+    ]
+  },
+  {
+    texto: "Quando pensa no futuro, você prefere:",
+    opcoes: [
+      "Continuidade.",
+      "Crescimento.",
+      "Desenvolvimento compartilhado.",
+      "Evolução.",
+      "Conciliação."
+    ]
+  },
+  {
+    texto: "Qual destes conceitos é mais importante?",
+    opcoes: [
+      "Responsabilidade.",
+      "Meritocracia.",
+      "Equidade.",
+      "Igualdade.",
+      "Pragmatismo."
+    ]
+  },
+  {
+    texto: "Se tivesse que escolher apenas um objetivo para a sociedade, seria:",
+    opcoes: [
+      "Preservar seus valores fundamentais.",
+      "Gerar prosperidade econômica.",
+      "Construir uma sociedade mais justa e com mais oportunidades.",
+      "Construir uma sociedade mais inclusiva.",
+      "Promover convivência equilibrada."
+    ]
+  }
+];
+
+const perfis = [
+  {
+    nome: "Guardião da Tradição",
+    desc: "Você valoriza ordem, família, responsabilidade e a preservação dos valores que sustentam a sociedade."
+  },
+  {
+    nome: "Defensor da Liberdade",
+    desc: "Você acredita no livre mercado, no empreendedorismo e na meritocracia como motores do progresso."
+  },
+  {
+    nome: "Construtor da Igualdade",
+    desc: "Você acredita que uma sociedade justa combina liberdade econômica com proteção social e oportunidades para todos."
+  },
+  {
+    nome: "Agente da Transformação",
+    desc: "Você defende mudanças sociais, inclusão, diversidade e a ampliação de direitos para todos."
+  },
+  {
+    nome: "Equilibrador",
+    desc: "Você busca soluções práticas, evita extremos e valoriza o diálogo e o consenso acima de tudo."
+  }
+];
+
+let atual = 0;
+let respostas = new Array(25).fill(null);
+let selecionado = null;
+
+function iniciarQuiz() {
+  document.getElementById('tela-intro').style.display = 'none';
+  document.getElementById('progress-wrap').style.display = 'block';
+  document.getElementById('quiz-card').style.display = 'block';
+  renderPergunta();
+}
+
+function renderPergunta() {
+  const p = perguntas[atual];
+  const letras = ['A', 'B', 'C', 'D', 'E'];
+  selecionado = respostas[atual];
+
+  document.getElementById('q-num').textContent = `Pergunta ${atual + 1} de 25`;
+  document.getElementById('q-text').textContent = p.texto;
+  document.getElementById('prog-txt').textContent = `Pergunta ${atual + 1} de 25`;
+
+  const pct = Math.round((atual / 25) * 100);
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+
+  const optsEl = document.getElementById('options');
+  optsEl.innerHTML = '';
+
+  p.opcoes.forEach((op, i) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (selecionado === i ? ' selected' : '');
+    div.innerHTML = `<div class="opt-letter">${letras[i]}</div><span>${op}</span>`;
+    div.onclick = () => selecionar(i);
+    optsEl.appendChild(div);
+  });
+
+  const btn = document.getElementById('btn-next');
+  if (selecionado !== null) {
+    btn.classList.add('visible');
+    btn.textContent = atual === 24 ? 'Ver meu resultado →' : 'Próxima →';
+  } else {
+    btn.classList.remove('visible');
+  }
+
+  // scroll ao topo suavemente
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selecionar(i) {
+  selecionado = i;
+  respostas[atual] = i;
+
+  document.querySelectorAll('.opt').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+
+  const btn = document.getElementById('btn-next');
+  btn.classList.add('visible');
+  btn.textContent = atual === 24 ? 'Ver meu resultado →' : 'Próxima →';
+}
+
+function proximaPergunta() {
+  if (selecionado === null) return;
+
+  if (atual < 24) {
+    atual++;
+    renderPergunta();
+  } else {
+    mostrarResultado();
+  }
+}
+
+function mostrarResultado() {
+  // conta votos por perfil (0=A,1=B,2=C,3=D,4=E)
+  const contagem = [0, 0, 0, 0, 0];
+  respostas.forEach(r => { if (r !== null) contagem[r]++; });
+
+  const maxIdx = contagem.indexOf(Math.max(...contagem));
+  const perfil = perfis[maxIdx];
+
+  document.getElementById('progress-wrap').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'none';
+  document.getElementById('tela-resultado').style.display = 'block';
+  document.getElementById('res-nome').textContent = perfil.nome;
+  document.getElementById('res-desc-short').textContent = perfil.desc;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
